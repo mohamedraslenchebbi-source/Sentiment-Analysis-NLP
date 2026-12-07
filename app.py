@@ -1,5 +1,5 @@
 
-"""Professional Streamlit interface for Sentiment Analysis NLP."""
+"""Streamlit interface for Sentiment Analysis NLP."""
 
 import streamlit as st
 import pandas as pd
