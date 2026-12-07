@@ -1,107 +1,249 @@
-# Sentiment Analysis Using NLP and Machine Learning
+# Sentiment Analysis Dashboard
+### NLP & Machine Learning | Python | Scikit-learn | Streamlit
 
-An end-to-end English text sentiment classification project using text preprocessing, TF-IDF features, and three supervised machine-learning algorithms: Logistic Regression, Linear Support Vector Machine (Linear SVM), and Random Forest. A Streamlit app supports interactive single-text and CSV batch predictions.
+An end-to-end Natural Language Processing project for binary sentiment classification of English text. The platform combines text preprocessing, TF-IDF feature extraction and machine learning models to identify positive and negative opinions.
 
-## Project objectives
+**Live Demo:** https://raslen-sentiment-analysis.streamlit.app  
+**Source Code:** https://github.com/mohamedraslenchebbi-source/Sentiment-Analysis-NLP
 
-- Clean and normalize raw text while preserving negation.
-- Convert text into numerical features using TF-IDF with unigrams and bigrams.
-- Train and compare multiple classical ML classifiers.
-- Evaluate models using accuracy, weighted precision, weighted recall, weighted F1-score, and classification reports.
-- Serve predictions through a lightweight Streamlit interface.
+---
 
-## Repository structure
+## Project Overview
 
-```text
-Sentiment-Analysis-NLP/
-├── app.py
-├── data/
-│   └── README.md
-├── models/                 # generated model files (not committed)
-├── notebooks/
-│   └── sentiment_analysis.ipynb
-├── results/                # generated metrics and reports
-├── src/
-│   ├── preprocessing.py
-│   ├── train.py
-│   └── predict.py
-├── requirements.txt
-└── README.md
-```
+This project explores sentiment analysis using classical machine learning techniques. It processes English reviews and predicts whether their sentiment is positive or negative.
+
+Three supervised learning algorithms are trained and evaluated under the same experimental conditions. Their performance is compared using standard classification metrics.
+
+The project also includes an interactive Streamlit dashboard for individual predictions, batch analysis and model evaluation.
+
+## Key Features
+
+- **Text Preprocessing:** Cleaning and normalization of textual data.
+- **Feature Extraction:** TF-IDF vectorization using unigrams and bigrams.
+- **Model Training:** Implementation of three machine learning classifiers.
+- **Performance Evaluation:** Accuracy, weighted precision, weighted recall and weighted F1-score.
+- **Interactive Prediction:** Analyze individual English sentences and reviews.
+- **Batch Prediction:** Upload CSV files and download prediction results.
+- **Model Comparison:** Compare classifier performance and visualize confusion matrices.
 
 ## Dataset
 
-Recommended starter dataset: [UCI Sentiment Labelled Sentences](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences). It contains labelled sentences from product and movie reviews. The original labels are binary (0/1), so the baseline task is **positive vs. negative**, not three-class sentiment classification.
+The project uses the [UCI Sentiment Labelled Sentences Dataset](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences).
 
-Download the dataset and prepare `data/sentiment.csv` with columns `text` and `sentiment`. Map `1` to `positive` and `0` to `negative`. See [`data/README.md`](data/README.md) for details and attribution guidance.
+The dataset combines labelled sentences from three domains:
 
-## Setup
+- Amazon product reviews
+- IMDb movie reviews
+- Yelp restaurant reviews
 
-Python 3.10 or newer is recommended.
+After preprocessing and duplicate removal, the resulting dataset contains **2,731 labelled samples**.
 
-```bash
-git clone https://github.com/YOUR-USERNAME/Sentiment-Analysis-NLP.git
-cd Sentiment-Analysis-NLP
+| Sentiment | Samples |
+|---|---:|
+| Positive | 1,376 |
+| Negative | 1,355 |
+| **Total** | **2,731** |
 
-python -m venv .venv
-# macOS / Linux
-source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-
-pip install -r requirements.txt
-```
-
-## Prepare the data
-
-Create `data/sentiment.csv`:
-
-```csv
-text,sentiment
-"I love this product",positive
-"This was a terrible experience",negative
-```
-
-For the UCI dataset, combine the sentence/label files, then map the numeric labels to `negative` and `positive`. Keep the dataset source and any applicable license terms with your research notes.
-
-## Train and evaluate
-
-```bash
-python src/train.py --data data/sentiment.csv
-```
-
-The script performs a stratified 80/20 train/test split, trains all three models, saves fitted pipelines under `models/`, and writes reports and comparison metrics under `results/`. The best model is selected by weighted F1-score.
-
-## Run the Streamlit application
-
-```bash
-streamlit run app.py
-```
-
-Use the **Single prediction** tab for one sentence or the **Batch analysis** tab to upload a CSV containing a `text` column.
+The classification task is binary: positive vs. negative.
 
 ## Methodology
 
-1. Text normalization: lowercase, HTML entity decoding, URL and markup removal, and basic character cleanup.
-2. Feature extraction: TF-IDF, unigrams and bigrams, sublinear term frequency.
-3. Models: Logistic Regression, Linear SVM, and Random Forest.
-4. Evaluation: accuracy and weighted precision/recall/F1, plus per-class classification reports.
+The machine learning pipeline consists of the following stages:
 
-## Important considerations
+1. **Data preparation:** Download, merge and clean the labelled datasets.
+2. **Text preprocessing:** Normalize text and remove irrelevant elements.
+3. **Feature extraction:** Convert text into numerical representations using TF-IDF.
+4. **Model training:** Train three supervised classifiers.
+5. **Evaluation:** Assess performance on a stratified 80/20 train-test split.
+6. **Deployment:** Integrate the selected model into a Streamlit web application.
 
-- This repository is a reproducible starter implementation. **No performance scores are claimed here**; train on your chosen dataset and report the actual outputs generated in `results/`.
-- The UCI starter dataset is binary. To support neutral sentiment, add a third-class dataset and document its provenance, label mapping, licensing, and any domain differences.
-- Random splitting is suitable for a baseline. For stronger experiments, add cross-validation, error analysis, class-wise metrics, and a fixed independent test set.
-- TF-IDF model scores and SVM decision values are not calibrated probabilities.
-- Sarcasm, negation, domain shift, spelling variation, and multilingual input can reduce reliability.
+### Machine Learning Models
 
-## Future improvements
+- Logistic Regression
+- Linear Support Vector Machine (Linear SVM)
+- Random Forest
 
-- Add cross-validation and hyperparameter optimization.
-- Compare word-level and character-level TF-IDF.
-- Add calibration for probability estimates.
-- Add explainability with top weighted terms or SHAP where appropriate.
-- Extend to multilingual sentiment analysis with a carefully documented dataset.
+### TF-IDF Configuration
 
-## License
+- Unigrams and bigrams (`ngram_range=(1, 2)`)
+- Minimum document frequency: 2
+- Maximum document frequency: 95%
+- Sublinear term frequency
+- Maximum features: 100,000
 
-Choose a license appropriate for your own code (for example, MIT) only after checking dataset terms separately. A code license does not override third-party dataset licenses.
+## Model Performance
+
+All three models were evaluated on the same held-out test set of **546 samples**.
+
+| Model | Accuracy | Weighted F1 |
+|---|---:|---:|
+| Logistic Regression | **81.50%** | **81.49%** |
+| Linear SVM | 81.32% | 81.30% |
+| Random Forest | 79.12% | 79.12% |
+
+### Best Performing Model: Logistic Regression
+
+Logistic Regression achieved the highest weighted F1-score and was selected as the best-performing model.
+
+**Detailed performance:**
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 81.50% |
+| Weighted Precision | 81.53% |
+| Weighted Recall | 81.50% |
+| Weighted F1-score | 81.49% |
+
+### Confusion Matrix
+
+Logistic Regression results on the test set:
+
+| Actual / Predicted | Negative | Positive |
+|---|---:|---:|
+| Negative | 216 | 55 |
+| Positive | 46 | 229 |
+
+These results show that the model correctly classified 445 out of 546 test samples.
+
+## Interactive Web Application
+
+The application is built with Streamlit and provides four main sections:
+
+- **Overview:** Project summary and platform capabilities.
+- **Sentiment Analyzer:** Predict the sentiment of individual text inputs.
+- **Batch Prediction:** Analyze multiple reviews from a CSV file and export predictions.
+- **Model Evaluation:** Compare model metrics, inspect confusion matrices and classification reports.
+
+**Try the application:**  
+https://raslen-sentiment-analysis.streamlit.app
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn |
+| NLP | TF-IDF Vectorizer |
+| Model Persistence | Joblib |
+| Visualization | Matplotlib, Seaborn |
+| Web Application | Streamlit |
+| Dataset | UCI Machine Learning Repository |
+| Deployment | Streamlit Community Cloud |
+| Version Control | Git, GitHub |
+
+## Project Structure
+
+```text
+Sentiment-Analysis-NLP/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+│
+├── data/
+│   ├── raw/
+│   └── sentiment.csv
+│
+├── models/
+│   ├── logistic_regression.joblib
+│   ├── linear_svm.joblib
+│   └── random_forest.joblib
+│
+├── notebooks/
+│
+├── results/
+│   ├── model_comparison.csv
+│   ├── best_model.txt
+│   ├── *_report.txt
+│   └── *_confusion_matrix.csv
+│
+└── src/
+    ├── download_data.py
+    ├── preprocessing.py
+    ├── train.py
+    └── predict.py
+```
+
+## Installation and Usage
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mohamedraslenchebbi-source/Sentiment-Analysis-NLP.git
+
+cd Sentiment-Analysis-NLP
+```
+
+### 2. Create and activate a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+macOS / Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Download and prepare the dataset
+
+```bash
+python src/download_data.py
+```
+
+### 5. Train and evaluate the models
+
+```bash
+python src/train.py
+```
+
+The training pipeline saves the trained models in `models/` and the evaluation results in `results/`.
+
+### 6. Launch the Streamlit application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local application at:
+
+`http://localhost:8501`
+
+## Limitations and Future Improvements
+
+Although the models achieve encouraging baseline performance, several improvements could be explored:
+
+- Cross-validation and hyperparameter optimization.
+- More extensive error analysis.
+- Evaluation on an independent external dataset.
+- Explainable AI techniques to identify influential words.
+- Comparison with advanced contextual language models such as BERT.
+- Extension to multilingual sentiment analysis.
+
+## Author
+
+**Mohamed Raslen Chebbi**  
+Mechatronics Engineering Graduate | AI & Robotics
+
+Interested in Artificial Intelligence, Natural Language Processing, Computer Vision and Robotics.
+
+- **GitHub:** https://github.com/mohamedraslenchebbi-source
+- **Live Project:** https://raslen-sentiment-analysis.streamlit.app
+
+---
+
+*This project was developed as a practical exploration of Natural Language Processing and supervised Machine Learning.*
